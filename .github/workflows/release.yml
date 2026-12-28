@@ -4,8 +4,10 @@ on:
   release:
     types: [published]
 
+# npm publishes by trusted publishing: npm trusts this workflow of this repository, and no token is stored. The package
+# must name this file as its trusted publisher on npmjs.com.
 permissions:
-  contents: write
+  contents: read
   id-token: write
 
 jobs:
@@ -25,6 +27,11 @@ jobs:
             exit 1
           fi
           echo "✅ Tag format is valid: $TAG"
+          VERSION=$(jq -r .version package.json)
+          if [[ "$TAG" != "v$VERSION" ]]; then
+            echo "❌ package.json has version $VERSION, and the tag is $TAG"
+            exit 1
+          fi
       
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -32,6 +39,10 @@ jobs:
           node-version: 22.x
           registry-url: 'https://registry.npmjs.org'
           cache: 'npm'
+      
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install --global npm@11
       
       - name: Install dependencies
         run: |
@@ -57,5 +68,3 @@ jobs:
             npm publish --provenance --access public
             echo "✅ Published stable version to npm"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
