@@ -245,7 +245,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.3",
     "better-sqlite3": "^12.1.0",
-    "msgpackr": "^1.11.5",
+    "msgpackr": "^2.0.0",
     "node-pty": "^1.0.0",
     "smol-toml": "^1.4.2",
     "ts-morph": "^26.0.0",
