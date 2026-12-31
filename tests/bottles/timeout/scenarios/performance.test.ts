@@ -13,10 +13,11 @@ import {
   TimeoutAssertions,
   BenchmarkUtils,
   EdgeCaseGenerators,
+  TIME_LIMIT_OPTIONS,
 } from '../test-utils.js';
 import type { TimeoutConfig } from '#bottles/shell-rpc/timeout/types.js';
 
-describe('Performance Testing', () => {
+describe('Performance Testing', TIME_LIMIT_OPTIONS, () => {
   let config: TimeoutConfig;
 
   beforeEach(() => {

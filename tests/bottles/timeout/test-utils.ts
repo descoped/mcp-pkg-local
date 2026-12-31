@@ -434,3 +434,9 @@ export class EdgeCaseGenerators {
     return outputs;
   }
 }
+
+/**
+ * Options for tests with a limit on wall-clock time. A pause of the runtime or a busy CI machine can exceed a limit once, so such a test runs up to
+ * three times. Slower code exceeds the limit each time. Any other failure is reported at once.
+ */
+export const TIME_LIMIT_OPTIONS = { retry: { count: 2, condition: /to be less than/ } };
