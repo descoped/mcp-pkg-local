@@ -141,6 +141,7 @@ describe('Base Package Manager Adapter', () => {
     } catch (error) {
       throw new Error(
         `Failed to create test temp directory: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        { cause: error },
       );
     }
   });

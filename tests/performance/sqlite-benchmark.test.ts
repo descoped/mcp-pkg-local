@@ -7,7 +7,7 @@ import type { ScanResult, BasicPackageInfo } from '#scanners/types.js';
 import { getCachePaths } from '#utils/cache-paths.js';
 
 // Test SQLite cache directly
-describe.sequential('SQLite Cache Direct Benchmark', () => {
+describe('SQLite Cache Direct Benchmark', { concurrent: false }, () => {
   it('should benchmark SQLite cache if available', async () => {
     // Check if better-sqlite3 is available
     const sqliteAvailable = existsSync(join(process.cwd(), 'node_modules', 'better-sqlite3'));

@@ -79,6 +79,7 @@ export async function createTestEnvironment(testName: string): Promise<TestEnvir
   } catch (error) {
     throw new Error(
       `Failed to create test directories: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      { cause: error },
     );
   }
 

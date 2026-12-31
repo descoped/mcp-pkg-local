@@ -332,7 +332,6 @@ export class ShellRPC extends EventEmitter {
       this.currentCommandId = null;
       if (completionCheckTimer) {
         clearTimeout(completionCheckTimer);
-        completionCheckTimer = null;
       }
       this.isCommandRunning = false;
 

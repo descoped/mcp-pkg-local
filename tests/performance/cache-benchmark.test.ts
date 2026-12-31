@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { scanPackagesTool } from '#tools/scan-packages.js';
 import { readPackageTool } from '#tools/read-package.js';
 
-describe.sequential('Cache Performance Benchmark', () => {
+describe('Cache Performance Benchmark', { concurrent: false }, () => {
   beforeAll(async () => {
     // Ensure we have a populated cache for testing
     console.error('[BENCHMARK] Preparing cache with initial scan...');
