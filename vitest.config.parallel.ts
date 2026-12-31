@@ -9,14 +9,8 @@ export default mergeConfig(
       // Run tests in parallel for better performance
       // Use forks instead of threads to handle native bindings (node-pty)
       pool: 'forks',
-      poolOptions: {
-        forks: {
-          // Use multiple forks for parallel execution
-          singleFork: false,
-          minForks: 2,
-          maxForks: 4,
-        },
-      },
+      // Use multiple forks for parallel execution
+      maxWorkers: 4,
     },
   }),
 );

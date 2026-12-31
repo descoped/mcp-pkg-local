@@ -286,7 +286,7 @@ compile = false
 
         // Check if lock file was created
         const lockFilePath = join(env.projectDir, 'uv.lock');
-        let lockFileContent = '';
+        let lockFileContent: string;
         try {
           lockFileContent = await readFile(lockFilePath, 'utf-8');
         } catch {

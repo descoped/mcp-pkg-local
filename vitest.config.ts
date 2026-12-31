@@ -29,11 +29,7 @@ export default defineConfig({
     globalSetup: './tests/setup.ts',
     // Run tests sequentially to avoid SQLite database locking issues
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    maxWorkers: 1,
     // Set test timeout from centralized config
     testTimeout: TIMEOUTS.default,
     // Set environment variables for test mode

@@ -3,7 +3,7 @@
  *
  * Tests factory functions, auto-detection, and Shell-RPC integration
  */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
 import {
   createPipInstallTimeout,
   createUvTimeout,
@@ -153,7 +153,7 @@ describe('Timeout Factory Functions', () => {
 
 describe('Shell-RPC Compatibility Layer', () => {
   let compatTimeout: ShellRPCCompatTimeout;
-  let mockOnTimeout: ReturnType<typeof vi.fn>;
+  let mockOnTimeout: Mock<() => void>;
 
   beforeEach(() => {
     compatTimeout = new ShellRPCCompatTimeout();
