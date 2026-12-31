@@ -212,7 +212,7 @@
     "prepublishOnly": "npm run test && npm run lint"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   },
   "repository": {
     "type": "git",
@@ -244,7 +244,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.3",
-    "better-sqlite3": "^12.1.0",
+    "better-sqlite3": "^13.2.0",
     "msgpackr": "^2.0.0",
     "node-pty": "^1.0.0",
     "smol-toml": "^1.4.2",

@@ -49,7 +49,7 @@ You are a Senior DevOps Engineer with 12 years of experience in CI/CD pipelines,
 - **Architecture**: Modular MCP server with SQLite cache and language scanners
 
 ### Development Environment Requirements
-- Node.js 20+ with ES2022+ target
+- Node.js 24+ with ES2022+ target
 - TypeScript strict mode (no `any` types allowed)
 - ESLint with zero warnings policy
 - Cross-platform support (Windows PowerShell, Linux/macOS bash)
