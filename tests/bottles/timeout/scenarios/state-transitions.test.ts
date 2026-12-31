@@ -7,7 +7,12 @@
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TimeoutSimulator, ScenarioBuilder, CommonScenarios } from '../simulator.js';
-import { TEST_CONFIGS, TimeoutAssertions, BenchmarkUtils } from '../test-utils.js';
+import {
+  TEST_CONFIGS,
+  TimeoutAssertions,
+  BenchmarkUtils,
+  TIME_LIMIT_OPTIONS,
+} from '../test-utils.js';
 import type { TimeoutConfig } from '#bottles/shell-rpc/timeout/types.js';
 
 describe('State Transitions - Comprehensive Testing', () => {
@@ -488,7 +493,7 @@ describe('State Transitions - Comprehensive Testing', () => {
     });
   });
 
-  describe('Performance Under State Transitions', () => {
+  describe('Performance Under State Transitions', TIME_LIMIT_OPTIONS, () => {
     it('should maintain performance during frequent transitions', () => {
       const scenario = new ScenarioBuilder().addOutput(0, 'Start');
 

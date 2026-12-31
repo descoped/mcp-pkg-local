@@ -13,6 +13,7 @@ import {
   TimeoutAssertions,
   BenchmarkUtils,
   EdgeCaseGenerators,
+  TIME_LIMIT_OPTIONS,
 } from '../test-utils.js';
 import type { TimeoutConfig } from '#bottles/shell-rpc/timeout/types.js';
 
@@ -432,7 +433,7 @@ describe('Pattern Behavior Testing', () => {
     });
   });
 
-  describe('Pattern Performance', () => {
+  describe('Pattern Performance', TIME_LIMIT_OPTIONS, () => {
     it('should maintain pattern matching performance under load', () => {
       const heavyPatternConfig = {
         ...config,
@@ -555,7 +556,7 @@ describe('Pattern Behavior Testing', () => {
   });
 
   describe('Pattern Edge Cases', () => {
-    it('should handle extremely long output lines', () => {
+    it('should handle extremely long output lines', TIME_LIMIT_OPTIONS, () => {
       const longOutput = 'Downloading ' + 'x'.repeat(10000) + '.tar.gz'; // 10K character line
 
       const scenario = new ScenarioBuilder()
