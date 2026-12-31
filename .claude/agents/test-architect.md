@@ -185,7 +185,7 @@ For significant changes requiring validation:
 
 ### Vitest and mcp-pkg-local Specifics
 - **Test Framework**: Vitest with 67 passing tests, 5 skipped
-- **Languages**: TypeScript (strict mode), Node.js 20+, Python 3.9+
+- **Languages**: TypeScript (strict mode), Node.js 24+, Python 3.9+
 - **Key Testing Areas**: Scanner integration (Python/Node.js), Cache behavior (SQLite + JSON), MCP protocol compliance, AST parsing and token optimization
 - **Performance Targets**: <1s scan time, 99.7% token reduction
 - **Quality Gates**: ESLint, TypeScript strict, test coverage >80%

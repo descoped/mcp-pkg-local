@@ -348,7 +348,7 @@ The project includes a "Bottles" architecture for isolated package management op
 
 ### Prerequisites
 
-- Node.js 20+ (LTS recommended)
+- Node.js 24+ (LTS recommended)
 - npm 10+ or pnpm
 - Python 3.9+ with virtual environment (for Python support)
 - Node.js project with node_modules (for Node.js support)

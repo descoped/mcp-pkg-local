@@ -267,7 +267,7 @@ interface ReadPackageParams {
 
 ### TypeScript Configuration
 - **Strict Mode**: All TypeScript checks enabled
-- **Target**: ES2022+ with Node.js 20+ features
+- **Target**: ES2022+ with Node.js 24+ features
 - **Module System**: ES modules with import maps (#utils, #tools, etc.)
 - **Auto-Generated Paths**: TypeScript path mappings automatically generated from file structure via `scripts/generate-tsconfig-paths.ts`
 - **Build**: esbuild for fast compilation, excludes CLAUDE.md and ai_docs
@@ -347,6 +347,6 @@ interface ReadPackageParams {
 - Use scope 'all' for quick overviews (auto-summary mode)
 - Direct MCP calls preferred over Task tool for simple operations
 
-**Compatibility**: Claude Desktop, Claude Code, Cursor; Node.js 20+, Python 3.9+; All major package managers.
+**Compatibility**: Claude Desktop, Claude Code, Cursor; Node.js 24+, Python 3.9+; All major package managers.
 
 **Future Priorities** (see `ai_docs/TODO.md`): Additional package manager support (poetry, pipenv, conda), Python AST parsing, performance monitoring. NOTE: Bottles architecture is complete - only new adapters will be added.

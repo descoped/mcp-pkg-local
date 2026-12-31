@@ -56,7 +56,10 @@ jobs:
   # Stage 1: Quick checks and unit tests (fail fast)
   quick-checks:
     runs-on: ubuntu-latest
-    name: "Quick Checks & Unit Tests"
+    name: "Quick Checks & Unit Tests (Node ${{ matrix.node }})"
+    strategy:
+      matrix:
+        node: [24.x, 26.x] # the lowest supported version (engines in package.json) and the one of the other jobs
 
     steps:
       - name: Checkout code
@@ -65,7 +68,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 26.x
+          node-version: ${{ matrix.node }}
           cache: 'npm'
 
       - name: Install dependencies
